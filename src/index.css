@@ -1,0 +1,467 @@
+@import "tailwindcss";
+
+
+/* Entria Design System - Smart Hotel Check-In SaaS Landing Page */
+
+@layer base {
+  :root {
+    /* Brand Colors */
+    --background: 0 0% 100%;
+    --foreground: 225 15% 14%;
+
+    /* Card System */
+    --card: 0 0% 100%;
+    --card-foreground: 225 15% 14%;
+    --card-border: 220 13% 91%;
+
+    /* Primary Brand - Warm Orange */
+    --primary: 15 93% 62%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 15 100% 95%;
+
+    /* Secondary */
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220 8.9% 46.1%;
+
+    /* Muted Colors */
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+    --muted-text: 215 16% 47%;
+
+    /* Accent & Highlights */
+    --accent: 15 93% 62%;
+    --accent-foreground: 0 0% 100%;
+    --accent-soft: 15 100% 97%;
+
+    /* Interactive States */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 15 93% 62%;
+
+    /* Semantic Colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --radius: 0.75rem;
+
+    /* Design System Tokens */
+    --container-max: 1200px;
+    --content-max: 800px;
+    --sidebar-width: 320px;
+    
+    /* Typography Scale */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-4xl: 2.25rem;
+    --text-5xl: 3rem;
+
+    /* Spacing System */
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1);
+    --shadow-card: 0 1px 3px 0 hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+    
+    /* Transitions */
+    --transition-base: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-colors: color, background-color, border-color, text-decoration-color, fill, stroke;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(20 100% 70%) 100%);
+    --gradient-soft: linear-gradient(135deg, hsl(var(--primary-soft)) 0%, hsl(var(--accent-soft)) 100%);
+
+    /* Sidebar Variables */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  
+  * {
+  border: none; /* No border by default */
+}
+
+.primary{
+  color: rgba(0,0,0,.5) !important;
+}
+.primary:hover{
+  background-color: #f87144  !important;
+  color: #fff !important;
+}
+.btn{
+  background-color: #f87144 !important;
+  color: white !important;
+}
+.btn-lg{font-size: 18px; padding: 10px 20px !important;}
+.btn-smal{font-size: 12px !important; padding: 5px 20px !important;}
+
+.secondary{
+    color: #f87144  !important;
+}
+.secondary:hover{
+   background-color: #ebb4a4  !important;
+  color: #fff !important;
+}
+  
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  h1 {
+    scroll-margin-top: 5rem;
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: 3rem;
+      line-height: 1;
+    }
+  }
+
+  h2 {
+    scroll-margin-top: 5rem;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    h2 {
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+    }
+  }
+
+  h3 {
+    scroll-margin-top: 5rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  h4 {
+    scroll-margin-top: 5rem;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+
+  p {
+    line-height: 1.75;
+  }
+
+  .lead {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    color: hsl(var(--muted-foreground));
+    line-height: 1.625;
+  }
+
+  blockquote {
+    margin-top: 1.5rem;
+    border-left-width: 2px;
+    border-left-color: hsl(var(--primary));
+    padding-left: 1.5rem;
+    font-style: italic;
+  }
+
+  ul, ol {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    margin-left: 1.5rem;
+    list-style-type: disc;
+  }
+
+  ol {
+    list-style-type: decimal;
+  }
+
+  li {
+    margin-top: 0.5rem;
+  }
+
+  code {
+    position: relative;
+    border-radius: 0.375rem;
+    background-color: hsl(var(--muted));
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .container {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: var(--container-max);
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+}
+
+@layer components {
+  /* Your component classes remain the same */
+  .elegant-frame {
+    position: relative;
+    border-width: 2px;
+    border-color: hsl(var(--primary) / 0.2);
+    border-radius: 0.75rem;
+    background: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--accent-soft)) 100%);
+    box-shadow: 
+      0 10px 25px -5px hsl(var(--primary) / 0.1),
+      inset 0 1px 0 hsl(var(--primary) / 0.1);
+  }
+
+  /* Rest of your component classes */
+}
+
+  .elegant-frame::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, 
+      hsl(var(--primary)) 0%, 
+      hsl(var(--accent)) 25%, 
+      hsl(var(--primary)) 50%, 
+      hsl(var(--accent)) 75%, 
+      hsl(var(--primary)) 100%);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0.6;
+  }
+
+  .premium-frame {
+    position: relative;
+    border-width: 1px;
+    border-style: solid;
+    border-color: hsl(var(--primary) / 0.3);
+    border-radius: 0.5rem;
+    background: hsl(var(--card));
+    box-shadow: 
+      0 8px 32px -8px hsl(var(--primary) / 0.15),
+      0 0 0 1px hsl(var(--primary) / 0.05),
+      inset 0 1px 0 hsl(0 0% 100% / 0.1);
+  }
+
+  .premium-frame::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    border: 1px solid hsl(var(--primary) / 0.1);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  .luxury-card {
+    position: relative;
+    background: linear-gradient(to bottom right, hsl(var(--card)), hsl(var(--accent-soft)));
+    border-width: 2px;
+    border-style: solid;
+    border-color: hsl(var(--primary) / 0.2);
+    border-radius: 1rem;
+    box-shadow: 
+      0 20px 40px -12px hsl(var(--primary) / 0.25),
+      0 8px 16px -8px hsl(var(--primary) / 0.1),
+      inset 0 1px 0 hsl(0 0% 100% / 0.1);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .luxury-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: linear-gradient(135deg, 
+      hsl(var(--primary)) 0%, 
+      transparent 30%, 
+      transparent 70%, 
+      hsl(var(--accent)) 100%);
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .decorative-corners::before,
+  .decorative-corners::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid hsl(var(--primary));
+  }
+
+  .decorative-corners::before {
+    top: -2px;
+    left: -2px;
+    border-right: none;
+    border-bottom: none;
+    border-top-left-radius: 8px;
+  }
+
+  .decorative-corners::after {
+    bottom: -2px;
+    right: -2px;
+    border-left: none;
+    border-top: none;
+    border-bottom-right-radius: 8px;
+  }
+
+  .golden-accent {
+    position: relative;
+    background: linear-gradient(135deg, 
+      hsl(var(--card)) 0%, 
+      hsl(45 100% 96%) 50%, 
+      hsl(var(--card)) 100%);
+  }
+
+  .golden-accent::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      hsl(45 90% 70%) 50%, 
+      transparent 100%);
+  }
+
+  .hero-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem; /* rounded-2xl is 1rem in Tailwind (16px) */
+    background: linear-gradient(135deg, 
+      hsl(var(--primary-soft)) 0%, 
+      hsl(var(--accent-soft)) 100%);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .hero-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 3px;
+    background: linear-gradient(135deg, 
+      hsl(var(--primary)) 0%, 
+      hsl(var(--accent)) 50%, 
+      hsl(var(--primary)) 100%);
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+  }
+
+  .content-frame {
+    position: relative;
+    background-color: hsl(var(--card));
+    border-radius: 0.75rem;
+    border-width: 1px;
+    border-style: solid;
+    border-color: hsl(var(--primary) / 0.1);
+    box-shadow: 
+      0 4px 20px -4px hsl(var(--primary) / 0.1),
+      0 0 0 1px hsl(var(--primary) / 0.05);
+  }
+
+  .content-frame::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      hsl(var(--primary) / 0.3) 50%, 
+      transparent 100%);
+  }
+}
